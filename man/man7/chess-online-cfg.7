@@ -1,0 +1,43 @@
+.TH chess-online-cfg 7 2025/10/20 "Chess Online 0.1.0" "Chess Online Manual"
+.SH NAME
+\fBchess-online-cfg\fR — a room of software arrangement
+
+.SH SYNOPSIS
+\fBchess-online-cfg\fR
+
+.SH DESCRIPTION
+In response to that perennial necessity for the refinement of a programme, one encounters the convenient abstraction of the configuration file. This is a TOML container of information and may be found, or created if absent, at:
+    ($XDG_CONFIG_HOME | $HOME/.config)/chess-online/cfg.toml
+
+Should this file be wanting, the programme shall fall back upon its default dispositions.
+
+It is worth remarking that a familiarity with Tom’s Own Markup Language will be of service when one sets about altering the software.
+
+.SS KEYVALUE PAIRS
+\fBport\fR
+.RS 4
+The value designates the service identifier to be employed for the play TCP connection; the principle is treated in greater detail in\fB chess-online-net\fR(7).
+
+If the key be omitted, the port in use shall be 5435.
+.RE
+
+\fB[sym_enc]\fR
+.RS 4
+An abbreviation of ‘symbol encoding,’ this table maps Unicode characters to body and tribe. There exist precisely 12 possible pairings, being 6 distinct men body types upon 2 tribes. It is not required to enumerate every mapping: should a key be omitted, the value employed shall be that of the corresponding default entry.
+
+The default\fB [sym_enc.chaos]\fR table reads thus:
+    bishop = '♝'
+    king = '♚'
+    knight = '♞'
+    pawn = '♟'
+    queen = '♛'
+    rook = '♜'
+
+The canonical\fB [sym_enc.order]\fR mapping is given below:
+    bishop = '♗'
+    king = '♔'
+    knight = '♘'
+    pawn = '♙'
+    queen = '♕'
+    rook = '♖'
+.RE

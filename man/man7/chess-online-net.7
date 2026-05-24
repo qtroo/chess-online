@@ -1,0 +1,20 @@
+.TH chess-online-net 7 2025/10/20 "Chess Online 0.1.0" "Chess Online Manual"
+.SH NAME
+\fBchess-online-net\fR — an exploration of the notoriously complex nature of network management
+
+.SH SYNOPSIS
+\fBchess-online-net\fR
+
+.SH DESCRIPTION
+Upon commencing the application, one is presented with the prompt ‘node,’ denoting the terminus of communication. 2 candidates present themselves for the correct console entry: ‘server’ and ‘client.’ The server is the party that inaugurates the session by accepting incoming overtures. It bears 2 identifiers of consequence to this discourse: the IP address and the port, conjointly termed the ‘socket.’
+
+An IP address is the distinctive appellation of a device within the network, rendered as a 32bit integral value. When intercourse of information is confined to a private local area network, allowable addresses appear in the form ‘192.168.(0..256).(0..256)’ in the dot decimal notation. Thus one may encounter a habitation such as 192.168.3.115. To discover the host’s address, one may invoke in the terminal the command:
+    $ ip -4 -br a
+
+A port, on the other hand, is a 16bit integer that denotes a particular service or application upon the same machine; it informs the operating system to which programme the traffic bearing that number ought to be delivered. By convention one employs port 5435 — an arbitrary, unreserved port on the host — to harbour a single game of chess until the server withdraws its service. Should port 5435 be already occupied by other ministrations, the difficulty is readily remedied by selecting an alternate port in the configuration — see\fB chess-online-cfg\fR(1) for guidance. Be it observed that the port should lie between 1024 and 49151, lest it intrude upon registered or ephemeral ranges.
+
+When the user assumes the role of host, they bind a socket to their IP address — say, 192.168.3.115 — and to the port prescribed in the configuration — say, 5435 (the default) — thereby directing the operating system to listen upon that port, so that any packet received bearing that sign is forwarded to the Chess Online service.
+
+When the client supplies the IP address of the server, 192.168.3.115 (or the loopback 127.0.0.1 [also 0 or 0.0.0.0 in dot decimal notation] when play is confined to the selfsame machine), they bind a socket to their own address — say, 192.168.3.212 — and to an ephemeral port, for example 56073, which is transient and allotted to the single session. Thus the client’s operating system will associate messages arriving at that ephemeral port with the Chess Online service and that very socket shall be employed to transmit data towards the server.
+
+Once the server is listening and the client initiates contact, Transmission Control Protocol performs a 3way handshake (SYN, SYNACK and ACK) to mutually synchronise and establish a reliable, ordered connection before data is exchanged.

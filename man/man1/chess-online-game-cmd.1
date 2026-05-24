@@ -1,0 +1,36 @@
+.TH chess-online-game-cmd 1 2025/10/20 "Chess Online 0.1.0" "Chess Online Manual"
+.SH NAME
+\fBchess-online-game-cmd\fR — catalogue of inbattle controls
+
+.SH SYNOPSIS
+\fBchess-online-game-cmd\fR
+
+.SH DESCRIPTION
+Inevitably one will employ modes of communication other than the steps themselves; herein lie the game commands, which, judiciously used, will augment one’s arsenal and enable one to steer the course of play to one’s advantage by taking account of the programme’s established logic.
+
+Pray observe that to invoke a command on behalf of an actor one must set a leading oblique stroke — \fB /\fR. Thus the actor should write\fB /draw\fR to call the\fB draw\fR command; this expedient serves to distinguish between a move and an instruction intended for actor input.
+
+.SH VARIANTS
+\fBdraw\fR
+.RS 4
+An idiomatic method of concluding the contest without either relinquishing or arrogating victory. Acceptance by the adversary is requisite. Bear in mind that the same clock continues its course after the offer is tendered; therefore, to avert the wasting of time, one may employ the console command\fB /break\fR.
+.RE
+
+\fBmute toggle\fR
+.RS 4
+To curb the nuisance of spurious interruptions, Chess Online is furnished with this control. Should the foe endeavour to keep Your clock running by obstructing You from making a step, You may silence them by entering\fB mute toggle\fR (or\fB /mute toggle\fR when issued by an actor).
+
+This command alternates the muteness state of the adversary, who shall be duly notified of the change.
+
+It operates only upon flowinfluencing actions — such as offers of draw or takeback — and applies to spectators; its efficacy is not affected by whether it is invoked by a spectator or an actor.
+.RE
+
+\fBresign\fR
+.RS 4
+The swiftest means of terminating the session by acknowledging defeat. I recommend its use in lieu of\fB ^C\fR (\fBCTRL C\fR) to achieve that end.
+.RE
+
+\fBtakeback\fR
+.RS 4
+There are occasions when one desires to amend one’s last ply; such is the purpose of this command. The move is annulled only upon acceptance by the opponent. Remember that the clock which was running does not pause whilst the offer is pending; should You despair of obtaining assent, You may withdraw the proposal by issuing\fB /break\fR.
+.RE

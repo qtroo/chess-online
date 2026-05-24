@@ -1,0 +1,17 @@
+[package]
+authors = ['qtroo <1pn119myyrbc@protonmail.com>']
+categories = ['games']
+description = 'Timeless longdistance chess'
+edition = '2024'
+keywords = ['chess', 'online', 'tui']
+license = 'MIT'
+name = 'chess-online'
+repository = 'https://codeberg.org/q1/chess-online'
+version = '0.1.0'
+
+[dependencies]
+ansi-to-tui = '7.0.0'
+ratatui = '0.29.0'
+serde = { features = ['derive'], version = '1.0.228' }
+tokio = { features = ['fs', 'io-util', 'macros', 'net', 'rt-multi-thread', 'sync', 'time'], version = '1.47.1' }
+toml = '0.9.7'

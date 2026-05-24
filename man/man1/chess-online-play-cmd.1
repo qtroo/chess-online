@@ -1,0 +1,132 @@
+.TH chess-online-play-cmd 1 2025/10/20 "Chess Online 0.1.0" "Chess Online Manual"
+.SH NAME
+\fBchess-online-play-cmd\fR — learn to set the board and arrange the men for play
+
+.SH SYNOPSIS
+\fBchess-online-play-cmd\fR
+
+.SH DESCRIPTION
+It is a frequent complaint of those who linger long at familiar settings that monotony creeps upon the spirit; it is precisely to counter such languor that one may desire to perfect the arts herein described. Though simple in manner, the methods set down in these pages are potent.
+
+.SH VARIANTS
+\fBadd\fR
+.RS 4
+The most elementary of contrivances, employed for the placement of a new man upon the board. The command will solicit the tribe — ‘chaos’ or ‘order’ — and thereafter the pawn or piece and the field, expressed by the formula:
+    [\fIbody\fR]\fIloc\fR
+
+where\fB body\fR denotes the character which represents the body of the figure to be added and\fB loc\fRation the 2character variable naming the field to which the man is to be conveyed.
+
+If\fB body\fR be omitted, a pawn is understood.
+
+Thus, to place a newly minted rook of chaos upon a3, one should enter:
+    > chaos
+    > Ra3 # also ‘♖a3’ and ‘♜a3’
+
+To add an orderly pawn to f7:
+    > order
+    > f7 # equivalent to ‘♙f7’ | ‘♟f7’
+
+A piece may only be added to a vacant location; the command therefore forbids the existense of knightqueen warriors.
+.RE
+
+\fBclocks\fR
+.RS 4
+If chess be chiefly the exercise of the intellect, why then should not each move be granted such time as the mind requires? For this would be to lose the contest upon the dimension of time. The clock stands ordained as the measure of the hours of the combatants.
+
+The\fB clocks\fR command allows one to assign the temporal allotment for each party. You will be asked for the desired clocks for You and for Your adversary. The accepted form is:
+    [\fIh\fB:\fR][\fIm\fR]\fB:\fR[\fIs\fR]
+
+where\fB h\fRours,\fB m\fRinutes, and\fB s\fReconds stand for the total allotment of hours of the game, with the subsequent minutes and seconds accordingly.
+
+If the leading ‘[\fIh\fB:\fR]’ be omitted, 0 hours are to be taken. Any omitted variable of\fB h\fR,\fB m\fR or\fB s\fR is taken to be 0. Thus ‘00:00,’ ‘0:00:00,’ ‘:’ and ‘::’ all signify a total of nil seconds.
+
+Valid values for\fB m\fR and\fB s\fR lie within the interval ‘0..60.’
+
+For example, to set both clocks to exactly 3 minutes, enter:
+    3: #\fB s\fR omitted — same as ‘03:00’
+    3:
+
+Should one desire one’s clock to read 1 hour, 24 minutes and 30 seconds and the adversary’s to read 1 hour and 30 seconds, one writes:
+    1:24:30
+    1::30 #\fB m\fR omitted — equivalent to ‘1:00:30’
+.RE
+
+\fBdefault\fR
+.RS 4
+If, after sundry additions and excisions, the position pleases no longer, 1 resource is to return to the pristine beginning: such is the office of the\fB default\fR command.
+
+The default position is the classical arrangement of the men:
+       a  b  c  d  e  f  g  h
+    8  ♜  ♞  ♝  ♛  ♚  ♝  ♞  ♜  8
+    7  ♟  ♟  ♟  ♟  ♟  ♟  ♟  ♟  7
+    6                          6
+    5                          5
+    4                          4
+    3                          3
+    2  ♙  ♙  ♙  ♙  ♙  ♙  ♙  ♙  2
+    1  ♖  ♘  ♗  ♕  ♔  ♗  ♘  ♖  1
+       a  b  c  d  e  f  g  h
+
+with 10 minutes shown upon each clock for both parties.
+.RE
+
+\fBevolve\fR
+.RS 4
+It may seem quaint to employ a command styled as\fB evolve\fR which, as the name implies, merely progresses the game by making a step; yet, since the game is not constituted solely by the disposition of the pawns and pieces but also by the succession of steps, which may invalidate castling and advances, the utility of such a command becomes manifest.
+
+Castling is allowed only when the leading king and the partner have not previously stepped. A pawn may make its advance only if it has not before been moved.
+
+Further, the\fB evolve\fR command increments the evolutions count, that datum being part of the game’s record.
+
+When this command is invoked You shall be asked for the intended step. The form is:
+    [\fIbody\fR][\fIsrc_file\fR][\fIsrc_rank\fR]\fIdst\fR[\fB=\fIpromo\fR]
+
+where\fB body\fR is a character;\fB s\fRou\fBrc\fRe\fB_file\fR and\fB s\fRou\fBrc\fRe\fB_rank\fR denote the file and rank of the source field,\fB d\fRe\fBst\fRination is a 2character variable and the optional\fB promo\fRtion variable designates the piece to which a pawn is to be promoted.
+
+The\fB body\fR variable, if omitted, bears the value of pawn.
+
+The source file and rank are optional save in those cases where 2 or more legal steps terminate upon the same location, and disambiguation is required.
+
+Thus the Queen’s Gambit may be entered in this wise:
+    d4 # or ‘d2d4’; source file and rank unnecessary
+    d5 # likewise ‘d7d5’
+    c4 # equivalent to ‘c2c4,’ ‘cc4’ and ‘2c4’
+
+If a pawn be promoted to a knight upon d1, record thus:
+    d1=N # ‘N’ denotes the knight; likewise, ‘d1=(♘ | ♞)’
+
+Once the play has been evolved, the position ceases to be alterable by the\fB add\fR and\fB rm\fR commands, so that the integrity of the game according to the rules of chess is preserved.
+
+By issuing the command, one attains an idiomatic mode of play from the opening which one might not have reached by oneself.
+.RE
+
+\fBexport\fR
+.RS 4
+Having spent time and care in fashioning Thy play, Thou may wish to preserve it for future perusal. This command will write the game to the file, path to which Thou shalt supply. If a file already exists at that path, its contents will be overwritten.
+.RE
+
+\fBimport\fR
+.RS 4
+The converse of\fB export\fR, the\fB import\fR command retrieves a saved play from the file whose path is provided, enabling Thee to resume from the desired arrangement.
+.RE
+
+\fBrm\fR
+.RS 4
+The complement of\fB add\fR, the\fB rm\fR command serves to expunge a pawn or piece from the board. The command’s argument is the location of the man to be removed:
+    \fIloc\fR
+
+For example, to remove the occupant of g4:
+    g4 # no specification of body type is necessary
+
+Be it observed that only fields which are occupied may be specified; one cannot remove that which is not. Moreover, it is forbidden by the laws of the game that either sovereign be absent after a removal — a sole king may not be removed.
+.RE
+
+\fBstart\fR
+.RS 4
+When Thou art content with the configuration and prepared for contest, transmit the play to the foe for their assent by issuing\fB start\fR. Upon their acceptance, the contest commences.
+.RE
+
+\fBtribe toggle\fR
+.RS 4
+Should fortune have assigned Thee a colour Thou would rather not keep, the\fB tribe toggle\fR command shall reverse the tribes. Upon its entry the colours are exchanged.
+.RE

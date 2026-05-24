@@ -1,0 +1,15 @@
+port = 5435
+[sym_enc.chaos]
+bishop = '♝'
+king = '♚'
+knight = '♞'
+pawn = '♟'
+queen = '♛'
+rook = '♜'
+[sym_enc.order]
+bishop = '♗'
+king = '♔'
+knight = '♘'
+pawn = '♙'
+queen = '♕'
+rook = '♖'

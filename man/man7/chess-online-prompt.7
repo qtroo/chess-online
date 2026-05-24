@@ -1,0 +1,66 @@
+.TH chess-online-prompt 7 2025/10/20 "Chess Online 0.1.0" "Chess Online Manual"
+.SH NAME
+\fBchess-online-prompt\fR — uncovered means of inputting to the console
+
+.SH SYNOPSIS
+\fBchess-online-prompt\fR
+
+.SH DESCRIPTION
+This manual elucidates the proper manner of addressing the programme’s console prompts. A careful perusal will furnish the reader with a firmer command of the various forms of input the system will accept.
+
+The current prompt text appears upon the uppermost border of the console widget. In the absence of any such prompt, one may nevertheless convey the\fB /break\fR command.
+
+The\fB /break\fR control returns the user to the preceding stage. It may be entered at any point in the course of the programme, but it will take effect only upon prompts that are designated as breakable. Prompts that are unbreakable comprise solely actor input prompts and game command prompts; escaping them must be achieved by an explicit act of resignation.
+
+.SH PROMPTS
+\fBactor input\fR
+.RS 4
+Commonly termed ‘input,’ this is the principal prompt presented when it is one’s turn to move. The form of an input is as follows:
+    \fInota\fR |\fB /\fIcmd\fR
+
+In this formula,\fB nota\fRtion signifies the step which the programme is to execute on the board, whilst any string beginning with an oblique\fB /\fR denotes a\fB c\fRo\fBm\fRman\fBd\fR — a control instruction to be performed upon the game. The initial slash\fB /\fR is essential: it unambiguously distinguishes command from notation.
+
+A\fB nota\fR is composed thus:
+    [\fIbody\fR][\fIsrc_file\fR][\fIsrc_rank\fR]\fIdst\fR[\fB=\fIpromo\fR]
+
+Here\fB body\fR is a single character denoting the body type of the man; if omitted, it is taken to signify a pawn. The optional\fB s\fRou\fBrc\fRe\fB_file\fR and\fB s\fRou\fBrc\fRe\fB_rank\fR may be supplied to indicate the origin; the\fB d\fRe\fBst\fRination is required and consists of the file and rank of the destination. If the step effects a pawn promotion, append an equals sign\fB =\fR followed by the symbol of the piece into which the pawn shall be transformed.
+
+Thus one may enter a bishop’s c1b2 step as:
+    Bc1b2 # ‘B’ for bishop; or ‘(♗ | ♝)c1b2’ using figurine symbols
+
+When a step is unambiguous without full specification of the origin, shorter forms are admissible:
+    Bb2 # also ‘Bcb2’ or ‘B1b2’ may be used
+
+Do note that ‘b2’ alone is not valid here; it signifies a pawn’s step and is tantamount to ‘♙b2’ or ‘♟b2.’
+
+Valid promotions for pawn are:
+    ‘=B’ | ‘=♗’ | ‘=♝’
+    ‘=N’ | ‘=♘’ | ‘=♞’
+    ‘=Q’ | ‘=♕’ | ‘=♛’
+    ‘=R’ | ‘=♖’ | ‘=♜’
+
+To promote a pawn upon reaching h8 to a queen, for example, enter:
+    h8=Q # or, if clarity requires, ‘h7h8=Q’
+.RE
+
+\fBconsent\fR
+.RS 4
+Chess Online affords its players a voice, thereby averting injustices that might otherwise have arisen. In such circumstances one is presented with the prompt ‘consent.’ The methods by which one communicates one’s reply to the programme are by selecting either ‘accept’ or ‘decline.’
+
+This prompt appears only after an opponent has proposed a draw or a takeback and after the server has dispatched its play configurations to the client.
+.RE
+
+\fBgame command\fR
+.RS 4
+Shortly, simply ‘command’; the input to this prompt is already documented in the\fB chess-online-game-cmd\fR(7). I would counsel You to peruse that manual.
+.RE
+
+\fBnode\fR
+.RS 4
+This prompt appears upon the commencement of the programme and directs the user to indicate whether they will proceed as ‘server’ or ‘client.’ For a fuller exposition of the networking arrangements consult the\fB chess-online-net\fR(7) entry.
+.RE
+
+\fBplay command\fR
+.RS 4
+Presented when the server is arranging the particulars of a match, this ‘command’ prompt accepts inputs whose syntax is described at\fB chess-online-play-cmd\fR(7).
+.RE
